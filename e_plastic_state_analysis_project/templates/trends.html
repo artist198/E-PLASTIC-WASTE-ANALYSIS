@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="upload-strip"><div><span class="hero-chip">DATA SOURCE</span><strong>{{ data_filename }}</strong><small>{{ metrics.row_count }} records loaded from the user CSV.</small></div><a class="primary-btn" href="{{ url_for('upload_data') }}">⇧ Change Dataset</a></section>
+<section class="content-grid">
+ <article class="panel chart-panel wide-panel"><div class="panel-header"><div><p class="panel-kicker">Live CSV data</p><h3>Plastic Waste by Year</h3></div><span class="badge success">{{ metrics.row_count }} records</span></div>
+ <div class="live-chart">{% for item in yearly_data %}<div class="trend-row"><div class="trend-label"><span>{{ item.year }}</span><strong>{{ "{:,.0f}".format(item.waste) }} tons</strong></div><div class="trend-track"><i style="width:{{ item.bar_width }}%"></i></div></div>{% endfor %}</div></article>
+ <article class="panel chart-panel"><div class="panel-header"><div><p class="panel-kicker">Latest record</p><h3>Recycled vs Landfilled</h3></div></div>
+ <div class="comparison-box"><div><span>Recycled</span><strong>{{ "{:,.0f}".format(metrics.recycled) }}</strong><small>tons</small></div><div><span>Landfilled</span><strong>{{ "{:,.0f}".format(metrics.landfilled) }}</strong><small>tons</small></div></div></article>
+</section>
+<section class="insight-grid">
+ <article class="metric-highlight"><span>Current trend</span><strong>Increasing</strong><small>Historical waste volume is rising.</small></article>
+ <article class="metric-highlight"><span>Annual movement</span><strong>{{ "{:+.1f}".format((annual_trend / (metrics.latest_waste or 1)) * 100) }}%</strong><small>Dashboard benchmark indicator.</small></article>
+ <article class="metric-highlight"><span>Priority</span><strong>Collection</strong><small>Expand collection and recycling coverage.</small></article>
+</section>
+{% endblock %}

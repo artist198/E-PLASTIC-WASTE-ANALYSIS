@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-labelledby="title desc">
+  <title id="title">Electronic waste recycling loop</title>
+  <desc id="desc">Three arrows form a circular recycling loop around electronic materials.</desc>
+  <rect width="480" height="260" rx="24" fill="#e9f8f0"/>
+  <circle cx="240" cy="130" r="76" fill="#fff" opacity=".82"/>
+  <path d="M201 65a77 77 0 0 1 91 21" fill="none" stroke="#38a66a" stroke-width="15" stroke-linecap="round"/>
+  <path d="M285 68l16 22-28 3" fill="#38a66a"/>
+  <path d="M318 126a77 77 0 0 1-48 78" fill="none" stroke="#4a9bc1" stroke-width="15" stroke-linecap="round"/>
+  <path d="M287 200l-24 8 3-28" fill="#4a9bc1"/>
+  <path d="M210 201a77 77 0 0 1-47-81" fill="none" stroke="#83b94a" stroke-width="15" stroke-linecap="round"/>
+  <path d="M157 132l4-29 22 16" fill="#83b94a"/>
+  <rect x="216" y="112" width="48" height="40" rx="7" fill="#354f68"/>
+  <rect x="226" y="102" width="28" height="10" rx="3" fill="#eaa94d"/>
+  <circle cx="228" cy="124" r="3" fill="#90d9ad"/>
+  <circle cx="239" cy="124" r="3" fill="#90d9ad"/>
+  <circle cx="250" cy="124" r="3" fill="#90d9ad"/>
+  <path d="M229 138h22" stroke="#9fc2d4" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="96" cy="70" r="15" fill="#d1ebdb"/>
+  <circle cx="384" cy="180" r="21" fill="#cfe9dc"/>
+</svg>

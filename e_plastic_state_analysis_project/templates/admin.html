@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="stats-grid">
+  <article class="stat-card"><p class="stat-label">Registered users</p><h2>{{ user_count }}</h2></article>
+  <article class="stat-card"><p class="stat-label">Volunteers</p><h2>{{ volunteers|length }}</h2></article>
+  <article class="stat-card"><p class="stat-label">Pending review</p><h2>{{ volunteers|selectattr('status','equalto','Pending')|list|length }}</h2></article>
+  <article class="stat-card"><p class="stat-label">Activity entries shown</p><h2>{{ logs|length }}</h2></article>
+</section>
+<section class="panel" id="volunteers">
+ <div class="panel-header"><div><p class="panel-kicker">Volunteer oversight</p><h3>Volunteer Work & Registration</h3></div><a class="primary-btn" href="{{ url_for('download_volunteer_report') }}">Download volunteer CSV</a></div>
+ <p>Review registrations and update each volunteer's work status.</p>
+ <div class="table-wrap"><table class="data-table"><thead><tr><th>Name</th><th>Age</th><th>Area</th><th>Contact</th><th>Email</th><th>Registered</th><th>Status</th><th>Update</th></tr></thead><tbody>
+ {% for v in volunteers %}<tr><td>{{ v.name }}</td><td>{{ v.age }}</td><td>{{ v.area }}</td><td>{{ v.contact_number }}</td><td>{{ v.email }}</td><td>{{ v.created_at }}</td><td>{{ v.status }}</td><td><form method="post" action="{{ url_for('admin_volunteer_status', volunteer_id=v.id) }}" style="display:flex;gap:6px"><select name="status" aria-label="Volunteer status"><option {{ 'selected' if v.status=='Pending' else '' }}>Pending</option><option {{ 'selected' if v.status=='Approved' else '' }}>Approved</option><option {{ 'selected' if v.status=='Active' else '' }}>Active</option><option {{ 'selected' if v.status=='Inactive' else '' }}>Inactive</option><option {{ 'selected' if v.status=='Completed' else '' }}>Completed</option></select><button class="primary-btn" type="submit">Save</button></form></td></tr>
+ {% else %}<tr><td colspan="8">No volunteer registrations yet.</td></tr>{% endfor %}
+ </tbody></table></div>
+</section>
+<section class="panel" id="activity-logs">
+ <div class="panel-header"><div><p class="panel-kicker">Audit trail</p><h3>Website Activity Logs</h3></div><a class="primary-btn" href="{{ url_for('download_activity_logs') }}">Download all logs (CSV)</a></div>
+ <p>Latest 500 events are shown here. The download includes the full available log history.</p>
+ <div class="table-wrap"><table class="data-table"><thead><tr><th>Time</th><th>Actor</th><th>Activity</th><th>Details</th><th>IP Address</th></tr></thead><tbody>
+ {% for log in logs %}<tr><td>{{ log.created_at }}</td><td>{{ log.actor }}</td><td>{{ log.action }}</td><td>{{ log.details }}</td><td>{{ log.ip_address or '—' }}</td></tr>{% else %}<tr><td colspan="5">No activity recorded yet.</td></tr>{% endfor %}
+ </tbody></table></div>
+</section>
+{% endblock %}

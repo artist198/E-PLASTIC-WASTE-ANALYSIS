@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="prediction-hero"><div><span class="hero-chip">FORECAST ENGINE</span><h2>Five-year waste prediction</h2><p>Projection based on the historical trend in the project dataset.</p></div><div class="forecast-summary"><span>Annual trend</span><strong>{{ "{:,}".format(annual_trend) }}</strong><small>tons / year</small></div></section>
+<section class="panel prediction-panel-full"><div class="panel-header"><div><p class="panel-kicker">Linear trend estimate</p><h3>Projected waste volume</h3></div><span class="badge">5 years</span></div>
+<div class="prediction-bars">{% for item in waste_forecast %}<div class="forecast-row"><div class="forecast-label"><span>{{ item.year }}</span><strong>{{ "{:,}".format(item.tons) }} tons</strong></div><div class="forecast-track"><i style="width:{{ item.bar_width }}%"></i></div></div>{% endfor %}</div>
+<p class="forecast-note">This is a simple statistical projection, not an official guarantee. Actual outcomes depend on consumption, collection and recycling behavior.</p></section>
+{% endblock %}

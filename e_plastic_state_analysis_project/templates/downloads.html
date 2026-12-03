@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="download-hero"><div><span class="hero-chip">RESOURCE CENTER</span><h2>Download your uploaded data and live reports.</h2><p>Export the analysis for presentations, academic reports or further data work.</p></div><div class="download-icon">⇩</div></section>
+<section class="download-grid">
+ <article class="download-card"><div class="file-icon">PDF</div><div><h3>Analysis Report</h3><p>Download a formatted PDF report containing dashboard metrics, forecast values and sustainability insights.</p><a class="download-element" href="{{ url_for('download_report') }}">⇩ Download Report</a></div></article>
+ <article class="download-card"><div class="file-icon csv">CSV</div><div><h3>Cleaned Dataset</h3><p>Download the CSV currently powering the dashboard.</p><a class="download-element secondary" href="{{ url_for('download_dataset') }}">⇩ Download CSV Dataset</a></div></article>
+</section>
+<section class="panel"><div class="panel-header"><div><p class="panel-kicker">Included in report</p><h3>What you get</h3></div></div><div class="included-list"><span>✓ Key dashboard statistics</span><span>✓ Trend and recycling insights</span><span>✓ Quality indicators</span><span>✓ Five-year projection</span><span>✓ Environmental impact metrics</span></div></section>
+{% endblock %}

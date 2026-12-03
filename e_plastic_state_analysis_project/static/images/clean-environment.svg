@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-labelledby="title desc">
+  <title id="title">Environmental protection</title>
+  <desc id="desc">Illustration of a green landscape with a recycling symbol and clean energy.</desc>
+  <rect width="480" height="260" rx="24" fill="#e8f6ff"/>
+  <circle cx="373" cy="62" r="29" fill="#ffd778"/>
+  <path d="M0 189c62-44 113-32 175-7 65 26 116 20 180-5 44-17 83-19 125-4v87H0z" fill="#b6e3c1"/>
+  <path d="M0 217c67-29 119-23 177-2 69 25 131 14 190-8 43-16 80-16 113-6v59H0z" fill="#72bd83"/>
+  <path d="M75 176l44-76 44 76z" fill="#5d9c73"/>
+  <path d="M109 176l49-89 49 89z" fill="#458b68"/>
+  <rect x="112" y="173" width="13" height="35" fill="#8b684f"/>
+  <path d="M276 86v97m-20-72h40m-34 28h28" stroke="#536b7f" stroke-width="5" stroke-linecap="round"/>
+  <path d="M296 111l30 10-30 10zm-40 28l-29 11 29 11zm40 27l28 11-28 11z" fill="#fff" stroke="#a8c5d8" stroke-width="2"/>
+  <path d="M355 181h38l-4 31h-30z" fill="#4a9f70"/>
+  <path d="M350 176h48v8h-48z" fill="#347c54"/>
+  <path d="M364 193h7v13h-7zm14 0h7v13h-7z" fill="#d9f3df"/>
+</svg>

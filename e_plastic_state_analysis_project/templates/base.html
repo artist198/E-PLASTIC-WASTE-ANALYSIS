@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | E-Plastic Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/password-toggle.js') }}" defer></script>
+</head>
+<body class="dashboard-body">
+<div class="dashboard-shell">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">E</div>
+            <div><p class="brand-name">E-Plastic</p><span>Analytics Hub</span></div>
+        </div>
+        <div class="nav-label">{{ 'Volunteer Workspace' if session.get('volunteer_id') else 'Workspace' }}</div>
+        <nav class="nav">
+            {% if session.get('volunteer_id') %}
+                <a class="{{ 'active' if active == 'volunteer-dashboard' else '' }}" href="{{ url_for('volunteer_dashboard') }}">♻ <span>Volunteer Dashboard</span></a>
+            {% endif %}
+            <a class="{{ 'active' if active == 'overview' else '' }}" href="{{ url_for('home') }}">⌂ <span>Overview</span></a>
+            <a class="{{ 'active' if active == 'trends' else '' }}" href="{{ url_for('trends') }}">↗ <span>Trends</span></a>
+            <a class="{{ 'active' if active == 'quality' else '' }}" href="{{ url_for('quality') }}">◈ <span>Quality</span></a>
+            <a class="{{ 'active' if active == 'prediction' else '' }}" href="{{ url_for('prediction') }}">◷ <span>Prediction</span></a>
+            <a class="{{ 'active' if active == 'awareness' else '' }}" href="{{ url_for('awareness') }}">♻ <span>Awareness</span></a>
+            <a class="{{ 'active' if active == 'state-analysis' else '' }}" href="{{ url_for('state_analysis') }}">⌕ <span>State Analysis</span></a>
+            <a class="{{ 'active' if active == 'upload' else '' }}" href="{{ url_for('upload_data') }}">⇧ <span>Upload Data</span></a>
+            <a class="{{ 'active' if active == 'downloads' else '' }}" href="{{ url_for('downloads') }}">⇩ <span>Downloads</span></a>
+            {% if session.get('volunteer_id') %}
+                <a class="{{ 'active' if active == 'volunteer-area' else '' }}" href="{{ url_for('volunteer_area_details') }}">📍 <span>Volunteer Area Details</span></a>
+                <a href="{{ url_for('volunteer_logout') }}">↪ <span>Volunteer Log out</span></a>
+            {% else %}
+                {% if session.get('role') == 'admin' %}<a class="{{ 'active' if active == 'admin' else '' }}" href="{{ url_for('admin_dashboard') }}">⚙ <span>Admin Center</span></a>{% endif %}
+                <a href="{{ url_for('logout') }}">↪ <span>Log out ({{ session.get("username", "") }})</span></a>
+            {% endif %}
+        </nav>
+        <div class="sidebar-card">
+            <p class="label">Sustainability Goal</p>
+            <h3>75%</h3>
+            <span>Recycling target by 2030</span>
+        </div>
+    </aside>
+    <main class="main-panel">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">{{ eyebrow }}</p>
+                <h1>{{ title }}</h1>
+                <p class="page-description">{{ description }}</p>
+            </div>
+            {% if not session.get('volunteer_id') %}
+                {% if active == 'state-analysis' %}
+                <a class="primary-btn download-btn" href="{{ url_for('download_state_analysis_report', state=selected_state, year=selected_year) if selected_state and selected_year else url_for('state_analysis') }}">⇩ Download Report</a>
+                {% else %}
+                <a class="primary-btn download-btn" href="{{ url_for('download_report') }}">⇩ Download Report</a>
+                {% endif %}
+            {% endif %}
+        </header>
+        {% block content %}{% endblock %}
+    </main>
+</div>
+
+<div class="popup-backdrop" id="infoPopup" aria-hidden="true">
+    <section class="popup-card" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+        <button class="popup-close" id="popupClose" type="button" aria-label="Close popup">×</button>
+        <p class="popup-kicker" id="popupKicker">Dashboard Insight</p>
+        <h2 class="popup-title" id="popupTitle">Insight</h2>
+        <p class="popup-message" id="popupMessage">Explore this section for more information.</p>
+        <button class="popup-action" id="popupAction" type="button">Got it</button>
+    </section>
+</div>
+<div class="popup-toast" id="popupToast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const coarse = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+    // 3D card interaction
+    if (!reduceMotion && !coarse) {
+        const selectors = ['.hero-banner','.quality-hero','.prediction-hero','.download-hero','.upload-strip','.stat-card','.panel','.module-card','.download-card','.awareness-card','.format-card','.upload-card-main','.sidebar-card'];
+        document.querySelectorAll(selectors.join(',')).forEach(card => {
+            card.classList.add('tilt-3d');
+            let raf = 0;
+            const move = e => {
+                const r = card.getBoundingClientRect();
+                const x = (e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+                cancelAnimationFrame(raf);
+                raf=requestAnimationFrame(()=>{
+                    card.style.setProperty('--rx', ((.5-y)*7).toFixed(2)+'deg');
+                    card.style.setProperty('--ry', ((x-.5)*8).toFixed(2)+'deg');
+                    card.style.setProperty('--tz','12px');
+                });
+            };
+            const reset=()=>{cancelAnimationFrame(raf);card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg');card.style.setProperty('--tz','0px');};
+            card.addEventListener('pointermove',move);
+            card.addEventListener('pointerleave',reset);
+        });
+    }
+
+    // Animated information popup for dashboard cards
+    const popup=document.getElementById('infoPopup');
+    const popupTitle=document.getElementById('popupTitle');
+    const popupMessage=document.getElementById('popupMessage');
+    const popupKicker=document.getElementById('popupKicker');
+    const closeBtn=document.getElementById('popupClose');
+    const actionBtn=document.getElementById('popupAction');
+    let lastFocus=null;
+
+    function closePopup(){
+        if(!popup) return;
+        popup.classList.remove('is-open');
+        popup.setAttribute('aria-hidden','true');
+        if(lastFocus) lastFocus.focus();
+    }
+    function openPopup(card){
+        if(!popup) return;
+        lastFocus=document.activeElement;
+        const heading=card.querySelector('h2,h3,h4,strong,.card-title');
+        const desc=card.querySelector('p,.muted,small,span');
+        popupKicker.textContent=card.dataset.popupKicker || 'Dashboard Insight';
+        popupTitle.textContent=card.dataset.popupTitle || (heading ? heading.textContent.trim() : 'Dashboard Insight');
+        popupMessage.textContent=card.dataset.popupMessage || (desc ? desc.textContent.trim() : 'Explore this section for more information.');
+        popup.classList.add('is-open');
+        popup.setAttribute('aria-hidden','false');
+        setTimeout(()=>closeBtn.focus(),50);
+    }
+
+    document.querySelectorAll('.stat-card, .module-card, .download-card, .format-card').forEach(card=>{
+        card.setAttribute('tabindex','0');
+        card.setAttribute('role','button');
+        card.addEventListener('click',e=>{
+            if(e.target.closest('a,button,input,select,label')) return;
+            openPopup(card);
+        });
+        card.addEventListener('keydown',e=>{
+            if((e.key==='Enter'||e.key===' ') && !e.target.closest('a,button,input,select,label')){e.preventDefault();openPopup(card);}
+        });
+    });
+    closeBtn?.addEventListener('click',closePopup);
+    actionBtn?.addEventListener('click',closePopup);
+    popup?.addEventListener('click',e=>{if(e.target===popup)closePopup();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closePopup();});
+
+    // Small success popup when starting a report download.
+    const toast=document.getElementById('popupToast');
+    let toastTimer;
+    document.querySelectorAll('.download-btn').forEach(link=>link.addEventListener('click',()=>{
+        if(!toast) return;
+        toast.textContent='Preparing your live PDF report…';
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer=setTimeout(()=>toast.classList.remove('show'),2600);
+    }));
+})();
+</script>
+</body>
+</html>

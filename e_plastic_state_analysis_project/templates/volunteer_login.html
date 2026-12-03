@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel auth-card">
+    <h2>Volunteer Login</h2>
+    <p class="auth-subtitle">Sign in with the email and password you used to register.</p>
+    {% if error %}<div class="flash error">{{ error }}</div>{% endif %}
+    <form method="post" class="auth-form">
+        <label>Email address
+            <input name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+        </label>
+        <label>Password
+            <div class="password-wrap">
+                <input id="volunteer_login_password" name="password" type="password" autocomplete="current-password" required>
+                <button class="password-toggle" type="button" data-target="volunteer_login_password" aria-label="Show password">👁</button>
+            </div>
+        </label>
+        <button class="primary-btn" type="submit">Login</button>
+    </form>
+    <p class="auth-switch">Not registered yet? <a href="{{ url_for('volunteer_register') }}">Volunteer registration</a></p>
+    <p class="auth-switch"><a href="{{ url_for('login') }}">Regular user login</a></p>
+</section>
+{% endblock %}

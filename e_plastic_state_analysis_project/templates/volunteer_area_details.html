@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+    <div class="panel-header"><div><p class="panel-kicker">Volunteer contribution</p><h2>Submit Your Area Details</h2></div><span class="badge success">Volunteer</span></div>
+    <p>Record the area you monitor and the e-plastic waste information collected there. Your submissions are saved to your volunteer account.</p>
+    {% if error %}<div class="flash error">{{ error }}</div>{% endif %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    <form method="post" class="filter-form" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:end">
+        <label>Area / Ward<input name="area" required maxlength="120" placeholder="e.g. Ward 12"></label>
+        <label>Location details<input name="location_details" required maxlength="250" placeholder="Street, locality, landmark"></label>
+        <label>Collection date<input type="date" name="collected_date" required></label>
+        <label>Plastic waste collected (kg)<input type="number" name="waste_amount" min="0" step="0.01" placeholder="Optional"></label>
+        <label style="grid-column:1/-1">Notes<textarea name="notes" rows="3" maxlength="1000" placeholder="Waste type, collection observations, etc."></textarea></label>
+        <button class="primary-btn" type="submit">Submit Area Details →</button>
+    </form>
+</section>
+<section class="panel">
+    <div class="panel-header"><div><p class="panel-kicker">Your records</p><h3>Submitted Area Details</h3></div><span class="badge">{{ submissions|length }} submission(s)</span></div>
+    {% if submissions %}<div class="table-wrap"><table class="data-table"><thead><tr><th>Area</th><th>Location</th><th>Date</th><th>Waste (kg)</th><th>Notes</th><th>Submitted</th></tr></thead><tbody>
+    {% for item in submissions %}<tr><td>{{ item.area }}</td><td>{{ item.location_details }}</td><td>{{ item.collected_date }}</td><td>{{ item.waste_amount if item.waste_amount is not none else '—' }}</td><td>{{ item.notes or '—' }}</td><td>{{ item.created_at }}</td></tr>{% endfor %}
+    </tbody></table></div>{% else %}<p class="muted">You have not submitted area details yet.</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="upload-hero">
+    <div>
+        <span class="hero-chip">LIVE DATA IMPORT</span>
+        <h2>Upload your state-wise dataset and power the dashboard.</h2>
+        <p>Upload a CSV or Excel (.xlsx/.xls) file. State-wise analysis requires State, Year and Plastic_Waste_Tons columns.</p>
+    </div>
+    <div class="upload-icon">CSV</div>
+</section>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="flash-stack">
+{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+
+<section class="upload-grid">
+    <article class="panel upload-card-main">
+        <div class="panel-header"><div><p class="panel-kicker">Step 01</p><h3>Select your CSV file</h3></div><span class="badge success">Ready</span></div>
+        <form action="{{ url_for('upload_data') }}" method="post" enctype="multipart/form-data" class="upload-form">
+            <label class="drop-zone" for="csv_file">
+                <span class="drop-symbol">⇧</span>
+                <strong>Choose CSV / Excel file</strong>
+                <small id="file-name">Click here or drag your CSV/Excel file into this area</small>
+                <input id="csv_file" name="csv_file" type="file" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" required>
+            </label>
+            <button class="primary-btn upload-submit" type="submit">Upload & Update Dashboard →</button>
+        </form>
+    </article>
+    <article class="panel format-card">
+        <div class="panel-header"><div><p class="panel-kicker">Step 02</p><h3>Required columns</h3></div></div>
+        <p>Your CSV must contain these columns:</p>
+        <div class="column-list"><span>State</span><span>Year</span><span>Plastic_Waste_Tons</span></div>
+        <p class="muted">For recycling and quality metrics, also include:</p>
+        <div class="column-list optional"><span>Recycled_Tons</span><span>Landfilled_Tons</span></div>
+        <p class="muted">Optional columns such as Recycled_Tons, Landfilled_Tons and E_Waste_Generated_Tons are supported. Column names are case-sensitive.</p>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="panel-header"><div><p class="panel-kicker">Current source</p><h3>{{ data_filename }}</h3></div><span class="badge">Active dataset</span></div>
+    <p>After upload, Overview, Trends, Quality, Prediction and Downloads use the new CSV automatically.</p>
+</section>
+<script>
+const input = document.getElementById('csv_file');
+const name = document.getElementById('file-name');
+input.addEventListener('change', () => {
+    name.textContent = input.files.length ? input.files[0].name : 'Click here or drag your CSV/Excel file into this area';
+});
+</script>
+{% endblock %}

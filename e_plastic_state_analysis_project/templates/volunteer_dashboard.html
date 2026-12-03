@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+    <h2>Welcome, {{ volunteer_name }}!</h2>
+    <p>You are signed in as a volunteer.</p>
+    <p><strong>Email:</strong> {{ volunteer_email }}</p>
+    <a class="primary-btn" href="{{ url_for('volunteer_logout') }}">Logout</a>
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="quality-hero"><div><span class="hero-chip">MATERIAL QUALITY</span><h2>Know what enters the recycling stream.</h2><p>Quality indicators help identify contamination and recovery opportunities.</p></div><div class="quality-score"><span>Overall score</span><strong>{{ "{:.0f}".format(metrics.material_purity) }}%</strong><small>Material purity</small></div></section>
+<section class="quality-cards">
+ <article class="panel quality-big"><span>Material purity</span><strong>{{ "{:.0f}".format(metrics.material_purity) }}%</strong><div class="progress"><i style="width:{{ metrics.material_purity }}%"></i></div><small>High-quality recyclable material</small></article>
+ <article class="panel quality-big"><span>Contamination</span><strong>{{ "{:.0f}".format(metrics.contamination) }}%</strong><div class="progress orange"><i style="width:{{ metrics.contamination }}%"></i></div><small>Room for better sorting</small></article>
+ <article class="panel quality-big"><span>Recovery efficiency</span><strong>{{ "{:.0f}".format(metrics.recovery_efficiency) }}%</strong><div class="progress blue"><i style="width:{{ metrics.recovery_efficiency }}%"></i></div><small>Material successfully recovered</small></article>
+</section>
+<section class="panel"><div class="panel-header"><div><p class="panel-kicker">Quality workflow</p><h3>Recommended controls</h3></div></div><div class="workflow"><div><b>01</b><strong>Separate</strong><span>Sort plastics and electronics before processing.</span></div><div><b>02</b><strong>Inspect</strong><span>Check material purity and contamination.</span></div><div><b>03</b><strong>Recover</strong><span>Maximize reusable material from each stream.</span></div><div><b>04</b><strong>Track</strong><span>Measure recovery efficiency over time.</span></div></div></section>
+{% endblock %}

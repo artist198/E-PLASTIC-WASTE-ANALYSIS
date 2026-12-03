@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero-banner">
+    <div><span class="hero-chip">LIVE DATA OVERVIEW</span><h2>Monitor e-plastic waste at a glance.</h2>
+    <p>Explore waste generation, recycling performance, environmental impact and projected trends through dedicated dashboard pages.</p></div>
+    <a href="{{ url_for('trends') }}" class="hero-link">Explore trends →</a>
+</section>
+<section class="upload-strip"><div><span class="hero-chip">CURRENT DATASET</span><strong>{{ data_filename }}</strong><small>{{ metrics.row_count }} records are powering this dashboard.</small></div><a class="primary-btn" href="{{ url_for('upload_data') }}">⇧ Upload New CSV</a></section>
+<section class="stats-grid">
+    <article class="stat-card accent-green"><p>Latest Waste</p><h2>{{ "{:,.0f}".format(metrics.latest_waste) }}</h2><span>tons in {{ metrics.latest_year }}</span><div class="stat-spark">Live upload data</div></article>
+    <article class="stat-card accent-blue"><p>Recycling Rate</p><h2>{{ "{:.1f}".format(metrics.recycling_rate) }}%</h2><span>calculated from uploaded CSV</span><div class="stat-spark">↑ live</div></article>
+    <article class="stat-card accent-orange"><p>Recycled</p><h2>{{ "{:,.0f}".format(metrics.recycled) }}</h2><span>tons recovered</span><div class="stat-spark">● tracked</div></article>
+    <article class="stat-card accent-purple"><p>Records Loaded</p><h2>{{ metrics.row_count }}</h2><span>rows in current dataset</span><div class="stat-spark">CSV active</div></article>
+</section>
+<section class="content-grid">
+    <article class="panel chart-panel">
+        <div class="panel-header"><div><p class="panel-kicker">Trend snapshot</p><h3>Growth of E-Plastic Waste</h3></div><span class="badge success">+12.4%</span></div>
+        <img src="{{ url_for('static', filename='images/plastic_waste_growth.png') }}" alt="Growth of E-Plastic Waste">
+    </article>
+    <article class="panel insight-panel">
+        <div class="panel-header"><div><p class="panel-kicker">Priority</p><h3>Action areas</h3></div></div>
+        <ul class="action-list">
+            <li><span class="dot green"></span>Improve household collection coverage</li>
+            <li><span class="dot blue"></span>Expand repair and reuse programs</li>
+            <li><span class="dot orange"></span>Strengthen recycling partnerships</li>
+            <li><span class="dot purple"></span>Track recovery performance monthly</li>
+        </ul>
+    </article>
+</section>
+<section class="quick-links">
+    <div class="section-heading"><p class="panel-kicker">Explore</p><h3>Dashboard modules</h3></div>
+    <div class="module-grid">
+        <a class="module-card" href="{{ url_for('trends') }}"><span>↗</span><strong>Trend Analysis</strong><small>Charts and historical movement</small><b>Open page →</b></a>
+        <a class="module-card" href="{{ url_for('quality') }}"><span>◈</span><strong>Quality Analysis</strong><small>Purity, contamination and recovery</small><b>Open page →</b></a>
+        <a class="module-card" href="{{ url_for('prediction') }}"><span>◷</span><strong>Waste Prediction</strong><small>Five-year projection from the dataset</small><b>Open page →</b></a>
+        <a class="module-card" href="{{ url_for('awareness') }}"><span>♻</span><strong>Awareness Center</strong><small>Practical recycling guidance</small><b>Open page →</b></a>
+    </div>
+</section>
+{% endblock %}

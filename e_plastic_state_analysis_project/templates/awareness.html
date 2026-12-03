@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="awareness-section featured-awareness"><div class="section-heading"><p class="panel-kicker">Community awareness</p><h2>Small actions create a cleaner recycling chain.</h2><p class="awareness-intro">Keep devices in use longer and make sure unwanted electronics reach an authorized collection or recycling program.</p></div></section>
+<section class="awareness-grid awareness-page-grid">
+ <article class="awareness-card"><span class="awareness-number">01</span><h4>Choose durable, repairable devices</h4><p>Buy only what you need, protect devices and repair them instead of replacing them when practical.</p></article>
+ <article class="awareness-card"><span class="awareness-number">02</span><h4>Reuse or donate working electronics</h4><p>Pass on usable devices through trusted reuse, resale or donation programs after securely removing personal data.</p></article>
+ <article class="awareness-card"><span class="awareness-number">03</span><h4>Separate and recycle responsibly</h4><p>Use an authorized e-waste collection point or take-back program and follow battery handling instructions.</p></article>
+ <article class="awareness-card awareness-warning"><span class="awareness-number">04</span><h4>Never burn or dump e-plastic</h4><p>Do not burn electronics or place them in open spaces when dedicated e-waste collection is available.</p></article>
+</section>
+<section class="panel"><div class="panel-header"><div><p class="panel-kicker">Join the community</p><h3>Volunteers</h3></div></div><p>Register to support e-waste awareness and responsible recycling initiatives.</p><a class="primary-btn" href="{{ url_for('volunteer_register') }}">Volunteer Registration →</a> <a class="secondary-btn" href="{{ url_for('volunteer_report') }}">View Volunteer Registration Report</a></section><section class="panel awareness-callout-panel"><strong>♻ Repair first. Reuse where possible. Recycle responsibly.</strong><span>Use authorized recyclers for end-of-life devices.</span></section>
+{% endblock %}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-labelledby="title desc">
+  <title id="title">Electronic waste sorting</title>
+  <desc id="desc">Illustration of electronic plastic parts sorted into recycling bins.</desc>
+  <rect width="480" height="260" rx="24" fill="#eaf5ff"/>
+  <circle cx="390" cy="55" r="29" fill="#d2f4e0"/>
+  <path d="M62 204h356" stroke="#c4d8e8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M100 113h98l-9 88h-80z" fill="#4a90a4"/>
+  <path d="M89 104h120v14H89z" rx="5" fill="#256477"/>
+  <path d="M123 130h17v53h-17zm34 0h17v53h-17z" fill="#d7f2f1"/>
+  <path d="M276 113h98l-9 88h-80z" fill="#55a879"/>
+  <path d="M265 104h120v14H265z" fill="#32855b"/>
+  <path d="M299 130h17v53h-17zm34 0h17v53h-17z" fill="#dcf5e5"/>
+  <path d="M224 80v36m-15-15 15 15 15-15" fill="none" stroke="#ef9d45" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 80l13-23 13 23zm53-24h23v23h-23z" fill="#f4b251"/>
+  <path d="M302 80l14-25 14 25zm49-24h22v22h-22z" fill="#687b9a"/>
+  <circle cx="117" cy="216" r="5" fill="#89a6bb"/>
+  <circle cx="380" cy="222" r="4" fill="#89a6bb"/>
+</svg>
